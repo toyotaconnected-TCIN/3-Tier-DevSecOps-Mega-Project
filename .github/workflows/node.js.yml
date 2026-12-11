@@ -30,7 +30,7 @@ jobs:
     needs: compile
     steps:
       - name: CheckOut code
-        uses: action/checkout@v4
+        uses: actions/checkout@v4
 
       - name: Gitleaks Setup
         uses: gitleaks/gitleaks-action@v2
