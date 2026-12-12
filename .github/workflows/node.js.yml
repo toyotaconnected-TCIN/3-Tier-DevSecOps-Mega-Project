@@ -41,4 +41,20 @@ jobs:
       - name: Gitleaks Scan
         run: |
           gitleaks detect --source ./client --exit-code 1
-          gitleaks detect --source ./api --exit-code 1
+          gitleaks detect --source ./api --exit-cod
+  
+  trivy_fs_scan:
+    runs-on: Agent-1
+    needs: gitleaks-scan
+    steps:
+      - name: Checkout code
+        uses: action/checkout@v4
+      - name: Run Trivy Vulnerability Scanner
+        uses: aquasecurity/trivy-action@0.28.0
+        with: 
+          scan-type: 'fs'
+          scan-ref: '*'
+          formate: 'table'
+          ignore-unfixed: true
+          vuln-type: 'os,library'
+          severity: 'CRITICAL,HIGH'
