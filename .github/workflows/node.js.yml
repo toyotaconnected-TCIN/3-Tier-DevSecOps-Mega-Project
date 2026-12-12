@@ -82,19 +82,19 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-  sonar-backend:
+  Sonar-backend:
     runs-on: Agent-1
     needs: Sonar-frontend
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: SonarQube Scan(Backend)
+      - name: SonarQube Scan (api)
         uses: sonarsource/sonarqube-scan-action@master
         with:
           projectBaseDir: api
           args: >
-            - Dsonar.projectKey=myorg_api
+            -Dsonar.projectKey=myorg_api
             -Dsonar.projectName=myorg_api
             -Dsonar.sources=.
             -Dsonar.exclusions=**/node_modules/**,**/dist/**,**/build/**
