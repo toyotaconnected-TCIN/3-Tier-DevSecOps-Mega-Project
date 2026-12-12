@@ -73,7 +73,7 @@ jobs:
       - name: SonarQube Scan(frontend)
         uses: sonarsource/sonarqube-scan-action@master
         with:
-          projecrBaseDir: client
+          projectBaseDir: client
           args: >
             -Dsonar.projectKey=myorg_client
             -Dsonar.projectName=myorg_client
@@ -81,7 +81,7 @@ jobs:
             -Dsonar.exclusions=**/node_modules/**,**/dist/**,**/build/**
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOME_URL }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
   sonar-backend:
     runs-on: Agent-1
     needs: Sonar-frontend
@@ -100,5 +100,5 @@ jobs:
             -Dsonar.exclusions=**/node_modules/**,**/dist/**,**/build/**
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOME_URL }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
           
