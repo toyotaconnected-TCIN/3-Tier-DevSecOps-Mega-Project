@@ -34,6 +34,9 @@ jobs:
 
       - name: Gitleaks Setup
         uses: gitleaks/gitleaks-action@v3
+            # git add .
+            #    git commit -m "Updated Gitleaks license configuration"
+            #    git push origin main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
@@ -41,7 +44,7 @@ jobs:
       - name: Gitleaks Scan
         run: |
           gitleaks detect --source ./client --exit-code 1
-          gitleaks detect --source ./api --exit-cod
+          gitleaks detect --source ./api --exit-code 1
   
   trivy_fs_scan:
     runs-on: Agent-1
