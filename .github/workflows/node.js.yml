@@ -147,4 +147,32 @@ jobs:
           push: true
           tags: tcindockerhub2025/frontend:latest
           file: ./client/Dockerfile
+  trivy_image_scan:
+    runs-on: Agent-1
+    needs: build_frontend_docker_image_and_push
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Trivy images Scan for backend
+        uses: aquasecurity/setup-trivy@e07451d2e059ed86c2870430ea286b3a9e0bf241
+        with:
+          scan-type: image
+          image-ref: tcindockerhub2025/backend:latest
+          format: table
+          exit-code: '0'
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+
+      - name: Run Trivy image Scan for frontend
+        uses: aquasecurity/setup-trivy@e07451d2e059ed86c2870430ea286b3a9e0bf241
+        with:
+          scan-type: image
+          image-ref: tcindockerhub2025/frontend:latest
+          format: table
+          exit-code: '0'
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
           
