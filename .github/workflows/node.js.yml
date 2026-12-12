@@ -146,5 +146,5 @@ jobs:
           context: ./client
           push: true
           tags: tcindockerhub2025/backend:latest
-          file: ./clientDockerfile
+          file: ./client/Dockerfile
           
